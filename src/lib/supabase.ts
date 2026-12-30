@@ -3,8 +3,10 @@ import type { SupabaseConfig } from '../types/cashflow';
 
 const CONFIG_STORAGE_KEY = 'kinflow_supabase_config_v1';
 
+const DEFAULT_SUPABASE_URL = 'https://avzdnthqlcjlmpfnrfxi.supabase.co';
+
 export function loadSupabaseConfig(): SupabaseConfig {
-  const envUrl = import.meta.env.VITE_SUPABASE_URL || '';
+  const envUrl = import.meta.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL;
   const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
   const envGemini = import.meta.env.VITE_GEMINI_API_KEY || '';
 
